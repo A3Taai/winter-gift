@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, This Winter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #f5f5f7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 980px;
+            padding: 0 20px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+            font-weight: 300;
+            color: #a1a1aa;
+            margin-bottom: 3rem;
+            letter-spacing: 0.01em;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 20px;
+            position: relative;
+        }
+
+        .content-wrapper {
+            max-width: 980px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 3rem 0;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-placeholder {
+            color: #52525b;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .text-block {
+            margin: 4rem 0;
+        }
+
+        .text-block h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .text-block p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: #a1a1aa;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 400;
+        }
+
+        .music-section {
+            background: linear-gradient(180deg, #000 0%, #0a0a0a 50%, #000 100%);
+        }
+
+        .player-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visualizer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            padding: 0 2rem;
+            opacity: 0.3;
+        }
+
+        .bar {
+            width: 4px;
+            background: linear-gradient(to top, #a78bfa, #ec4899);
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        .player-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .player-card .artist {
+            color: #a1a1aa;
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .playlist-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 600px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .playlist-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.2);
+        }
+
+        .playlist-card:hover::before {
+            opacity: 1;
+        }
+
+        .spotify-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .playlist-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .playlist-card p {
+            color: #a1a1aa;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-arrow {
+            font-size: 2rem;
+            color: #a78bfa;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .playlist-card:hover .link-arrow {
+            transform: translateX(10px);
+        }
+
+        audio {
+            width: 100%;
+            max-width: 500px;
+            height: 60px;
+            margin: 2rem auto;
+            border-radius: 12px;
+        }
+
+        .audio-note {
+            color: #71717a;
+            font-size: 0.95rem;
+            margin-top: 2rem;
+            font-weight: 400;
+        }
+
+        .typewriter-section {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 20px;
+        }
+
+        .typewriter {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 300;
+            color: #a78bfa;
+            text-align: center;
+            min-height: 100px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: #a78bfa;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .final-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 20px;
+        }
+
+        .final-image {
+            width: 100%;
+            max-width: 700px;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .final-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 2rem;
+            color: #52525b;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .player-card {
+                padding: 2.5rem 1.5rem;
+            }
+            
+            .section {
+                padding: 3rem 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snowCanvas"></canvas>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>For You, This Winter</h1>
+            <p class="subtitle">Hey Razan</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section class="section">
+        <div class="content-wrapper">
+            <div class="text-block reveal">
+                <h2>A gift in the freezing days</h2>
+                <p>So here's the thing—I don't actually do Christmas at all, but something about these cold days made me want to give you something. Something that says what I've been feeling but can't quite say out loud.</p>
+                <p class="highlight">Full transparency? I used a bit of AI for this (can't lie to you), but most of it is me, my thoughts, my words.</p>
+                <p>I just hope you like it. I hope it makes you smile, maybe even laugh at how I'm trying here. Because this? This is all for you.</p>
+            </div>
+            
+            <div class="image-container reveal" onmousemove="tiltImage(event)" onmouseleave="resetImage(event)">
+                <img src="photo1.jpg" alt="Photo">
+            </div>
+        </div>
+    </section>
+
+    <section class="typewriter-section reveal">
+        <div class="typewriter" id="typewriter"></div>
+    </section>
+
+    <section class="section">
+        <div class="content-wrapper">
+            <div class="text-block reveal">
+                <h2>What you mean to me</h2>
+                <p>I know I don't talk to you as much as I should—not directly, anyway. But here's what you need to know: <span class="highlight">you're the only person I talk about.</span> To everyone I trust, to people who actually matter, it's always you.</p>
+                <p>I can't stop. I'll be mid-conversation and suddenly it's "she's so far away" and "it's been two years" and honestly? I feel ridiculous. I feel sick sometimes, like something's off-balance when you're not around. Is that normal? Probably not. But that's what you do to me.</p>
+                <p class="highlight">It's always been you. It will always be you.</p>
+            </div>
+
+            <div class="text-block reveal">
+                <p>And before you think this is just about how you look (though, let's be honest, you're literally the most beautiful person I've ever seen)—it's not. It's how you <em>think</em>. From everyone I've met, everyone I know, no one cares the way you care. You're the type of woman who doesn't just exist in a space—you transform it. You make a house a home, and you do it without even trying.</p>
+                <p>There's something about you I can't explain. Something that just... finished me. You made me who I am now, and I don't even fully understand how. But I know this—<span class="highlight">you're the reason I'm different. Better. More myself.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section music-section">
+        <div class="content-wrapper">
+            <div class="text-block reveal" style="margin-bottom: 3rem;">
+                <h2>About this song</h2>
+                <p>Ingrid Michaelson is one of my favorite artists—she's just unbelievably talented. This song, "Winter Song," is one of the few songs I genuinely fell in love with the first time I heard it. And the crazy part? I discovered it was the song Barack Obama was beside his wife with, and I just thought to myself: <span class="highlight">one day, I'll sing this to mine.</span></p>
+                <p>From that day till now, this is part of my music taste, part of who I am. I hope you love it as much as I do.</p>
+            </div>
+
+            <div class="player-card reveal">
+                <h3>Winter Song</h3>
+                <p class="artist">Sara Bareilles & Ingrid Michaelson</p>
+                
+                <audio controls id="audioPlayer">
+                    <source src="winter-song.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                
+                <div class="visualizer" id="visualizer"></div>
+            </div>
+
+            <div class="text-block reveal" style="margin-top: 3rem;">
+                <p>You once asked what I listen to, so here's the answer—a Spotify playlist of all my favorite songs. I love Madchester, so don't judge me. Also, you might recognize some songs from TikTok, but I swear I discovered them way before TikTok made them popular.</p>
+            </div>
+
+            <a href="https://open.spotify.com/playlist/1jaSuxK26bg615Sq26vFDQ?si=WLhjIXBUTDi4sPiwTm1EDQ" target="_blank" class="playlist-link reveal" style="text-decoration: none;">
+                <div class="playlist-card">
+                    <div class="spotify-icon">🎵</div>
+                    <h3>My Music Taste</h3>
+                    <p>Click to explore my Spotify playlist</p>
+                    <div class="link-arrow">→</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="content-wrapper">
+            <div class="text-block reveal">
+                <h2>From that day forward</h2>
+                <p>Even if you don't know whether I liked you or not, I need you to know this: <span class="highlight">from that white dress day until this very moment, I haven't forgotten.</span> I swear, I can't forget it. That day is burned into my memory like a photograph I keep coming back to.</p>
+                <p>You remember that message you sent? You said "we saw your bald" and I was so confused—who showed you that? I thought you meant my actual hair, like someone found that one time I went bald. But that moment, that confusion, that conversation—<span class="highlight">it's still here with me, clear as yesterday.</span></p>
+                <p>And here's something you don't know. Something I've never told anyone. <span class="highlight">You're my password.</span> I mean that literally. My password is "irazan"—I, Razan. You're the key to everything I lock away, the answer to every security question in my life. You're not just part of my story—<span class="highlight">you're written into the most protected parts of who I am.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="content-wrapper">
+            <div class="text-block reveal">
+                <h2>If we're meant to be</h2>
+                <p>I don't know if this is possible. I don't know if the universe works that way or if we're just two people who found each other at the wrong time, in the wrong place. But I need you to know this:</p>
+                <p class="highlight">If we happen—and God, I hope we do—I'm all in.</p>
+                <p>I don't say that lightly. I mean it in every sense. What we have is built on something I value more than anything else: <span class="highlight">respect.</span> And when I say respect, I don't mean it the way most people do. For me, it's the heaviest word I know. It means more than love, more than attraction, more than anything I could put into words.</p>
+                <p>Even if—hypothetically, impossibly—I found someone "better" (which, let's be real, isn't happening), what I have with you could never be duplicated. What we've built, what we've shared, the way you've become part of my life—<span class="highlight">it's irreplaceable.</span></p>
+                <p>You're a part of my life now, whether you want to be or not. And if we're meant to be, if this is supposed to happen, I'll be there. I'll always be there.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-section">
+        <div class="content-wrapper" style="text-align: center;">
+            <div class="reveal">
+                <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1rem; color: #a78bfa;">For You, Always</h2>
+                <p style="font-size: clamp(1.2rem, 2vw, 1.6rem); color: #71717a; margin-bottom: 3rem; font-style: italic;">As Trump says: Make Christmas Great Again</p>
+                <div class="final-image" onmousemove="tiltImage(event)" onmouseleave="resetImage(event)" style="margin: 0 auto;">
+                    <img src="photo2.jpg" alt="Special Photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        reveals.forEach(reveal => {
+            revealObserver.observe(reveal);
+        });
+
+        // Typewriter effect
+        const messages = [
+            "Two years of talking about you...",
+            "It's always been you",
+            "730 days and counting"
+        ];
+        let messageIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+            const typewriterElement = document.getElementById('typewriter');
+            const currentMessage = messages[messageIndex];
+
+            if (!isDeleting) {
+                typewriterElement.innerHTML = currentMessage.substring(0, charIndex) + '<span class="cursor"></span>';
+                charIndex++;
+
+                if (charIndex > currentMessage.length) {
+                    isDeleting = true;
+                    setTimeout(typeWriter, 2000);
+                    return;
+                }
+            } else {
+                typewriterElement.innerHTML = currentMessage.substring(0, charIndex) + '<span class="cursor"></span>';
+                charIndex--;
+
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    messageIndex = (messageIndex + 1) % messages.length;
+                    setTimeout(typeWriter, 500);
+                    return;
+                }
+            }
+
+            setTimeout(typeWriter, isDeleting ? 50 : 100);
+        }
+
+        // Start typewriter when section is visible
+        const typewriterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    typeWriter();
+                    typewriterObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        typewriterObserver.observe(document.querySelector('.typewriter-section'));
+
+        // 3D tilt effect for images
+        function tiltImage(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        }
+
+        function resetImage(e) {
+            e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+        }
+
+        // Audio visualizer
+        const audioPlayer = document.getElementById('audioPlayer');
+        const visualizer = document.getElementById('visualizer');
+        
+        // Create visualizer bars
+        for (let i = 0; i < 40; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.height = '10px';
+            visualizer.appendChild(bar);
+        }
+
+        // Animate visualizer
+        function animateVisualizer() {
+            const bars = visualizer.querySelectorAll('.bar');
+            bars.forEach((bar, index) => {
+                const height = Math.random() * 60 + 10;
+                bar.style.height = height + 'px';
+            });
+        }
+
+        audioPlayer.addEventListener('play', () => {
+            const interval = setInterval(() => {
+                if (audioPlayer.paused) {
+                    clearInterval(interval);
+                    visualizer.querySelectorAll('.bar').forEach(bar => {
+                        bar.style.height = '10px';
+                    });
+                } else {
+                    animateVisualizer();
+                }
+            }, 100);
+        });
+
+        // Smooth snowfall effect using canvas
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const snowflakes = [];
+        const snowflakeCount = 100;
+
+        class Snowflake {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.radius = Math.random() * 2 + 1;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+
+                if (this.y > canvas.height) {
+                    this.y = -5;
+                    this.x = Math.random() * canvas.width;
+                }
+
+                if (this.x > canvas.width) {
+                    this.x = 0;
+                } else if (this.x < 0) {
+                    this.x = canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < snowflakeCount; i++) {
+            snowflakes.push(new Snowflake());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            snowflakes.forEach(snowflake => {
+                snowflake.update();
+                snowflake.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
